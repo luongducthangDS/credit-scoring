@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.parquet
+*.csv.zip
+data/raw/
+.pytest_cache/
+.env
