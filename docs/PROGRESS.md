@@ -10,3 +10,6 @@
   Chạy thật: 307511 dòng → `<HC_DATA>/../features.parquet` (không commit). Test fixture: `tests/test_features.py`.
   Quy ước: tháng = 30 ngày tính từ DAYS_INSTALMENT; kỳ chưa có ngày trả không tính là trễ nhưng tính vào "trả thiếu".
   Chạy ~2 phút trên máy này. Next: C3.
+- 2026-12-16 C3 xong: `scripts/split.py` (train_test_split 2 lần, seed 42, stratify TARGET) → `data/splits/{train,valid,test}.csv`
+  (chỉ SK_ID_CURR, commit). Chạy thật: 184506/61502/61503, bad rate 0.08073 mỗi tập. Test: `tests/test_split.py`.
+  Test khoá từ đây: chỉ dùng ở C6. Next: C4.

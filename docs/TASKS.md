@@ -6,7 +6,7 @@
 - [x] **C2 SQL features**: thư mục `sql/` chạy bằng DuckDB đọc thẳng CSV (không nạp hết vào pandas). Tổng hợp các bảng phụ về
   `SK_ID_CURR`; có ít nhất: số kỳ trả trễ trong 3/6/12 tháng gần nhất, tỷ lệ trả thiếu, DPD tối đa từ bureau_balance/POS,
   số khoản vay đang mở. Ghi `features.parquet` vào thư mục cache (không commit). Test trên fixture nhỏ tự sinh kiểm từng feature đếm đúng.
-- [ ] **C3 Chia tập**: train/valid/test 60/20/20 stratified theo TARGET, seed 42, lưu id vào `data/splits/*.csv` (commit). Test khoá từ đây.
+- [x] **C3 Chia tập**: train/valid/test 60/20/20 stratified theo TARGET, seed 42, lưu id vào `data/splits/*.csv` (commit). Test khoá từ đây.
 - [ ] **C4 Scorecard**: binning (ưu tiên thư viện chuẩn như optbinning nếu cài được, không thì tự viết WoE gọn) trên train,
   lọc IV (ghi ngưỡng và lý do), logistic regression, quy ra điểm. Xuất `reports/scorecard_table.csv`, `reports/scorecard_valid.json` (AUC, Gini, KS).
 - [ ] **C5 LightGBM**: train trên train, early stopping trên valid. Xuất `reports/lgbm_valid.json` cùng metric, `reports/shap_top20.csv`.
