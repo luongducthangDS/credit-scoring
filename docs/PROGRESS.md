@@ -33,3 +33,6 @@
   Test: `tests/test_cutoff.py`. Next: C8.
 - 2026-12-16 C8 xong: `README.md` (sơ đồ, bảng kết quả trỏ tới `reports/*`, Quyết định: scorecard cho production, LightGBM hơn 0.033 Gini test; Hạn chế; 5 câu hỏi).
   Mọi số lấy từ reports/*.json. Chưa có `cs.run_all` như PRD nhắc (ghi trong Hạn chế). Hết việc trong TASKS.
+- 2026-12-17 C9 xong: `sql/features_v2.sql` (27 feature mới: installments 6, previous_application 7, credit_card 7, bureau 7; 4 chỗ dùng window `OVER`:
+  row_number x3, lag x1). `scripts/build_features.py v2` → `<cache>/features_v2.parquet` (chạy thật 307511 dòng, ~1,5 phút). v1 giữ nguyên.
+  Test: `tests/test_features_v2.py` (ca biên: không lịch sử, một bản ghi, bản ghi sau mốc). Chưa train gì, chưa đụng test khoá. Next: C10.

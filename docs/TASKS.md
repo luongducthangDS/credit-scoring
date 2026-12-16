@@ -21,7 +21,7 @@
 Bối cảnh: v1 chỉ có 8 feature SQL, dùng 5/7 bảng (chưa dùng `previous_application`, `credit_card_balance`) và SQL chưa có window function
 dù PRD yêu cầu. Test khoá đã được xem MỘT lần với v1. Mọi việc dưới đây chỉ được chọn feature/bin/tham số bằng train + valid.
 
-- [ ] **C9 Feature v2 (SQL)**: tạo `sql/features_v2.sql` (giữ nguyên v1). Dùng thêm `previous_application` (tỷ lệ bị từ chối, chênh lệch tiền đề nghị/được duyệt),
+- [x] **C9 Feature v2 (SQL)**: tạo `sql/features_v2.sql` (giữ nguyên v1). Dùng thêm `previous_application` (tỷ lệ bị từ chối, chênh lệch tiền đề nghị/được duyệt),
   `credit_card_balance` (mức sử dụng hạn mức, DPD tối đa), và thêm từ `bureau` (tổng dư nợ, số khoản quá hạn). BẮT BUỘC ≥ 3 chỗ dùng window function
   (`OVER`): ví dụ xu hướng trễ hạn 3 tháng so với 12 tháng, N kỳ trả gần nhất bằng `row_number`, `rank`/`lag` trên chuỗi khoản vay.
   Tổng ≥ 25 feature. Chỉ dùng thông tin trước ngày nộp hồ sơ (`DAYS_* <= 0`), ghi rõ cách kiểm rò rỉ trong `docs/DATA.md`.

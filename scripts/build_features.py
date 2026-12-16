@@ -9,11 +9,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from get_data import TABLES, data_dir, missing  # noqa: E402
 
 
-def build(d, out):
+def build(d, out, sql_file="features.sql"):
     con = duckdb.connect()
     for t in TABLES:  # view, không nạp vào pandas
         con.execute(f"CREATE VIEW {t} AS SELECT * FROM read_csv_auto('{(Path(d) / (t + '.csv')).as_posix()}', sample_size=-1)")
-    sql = (ROOT / "sql" / "features.sql").read_text(encoding="utf-8")
+    sql = (ROOT / "sql" / sql_file).read_text(encoding="utf-8")
     con.execute(f"COPY ({sql}) TO '{Path(out).as_posix()}' (FORMAT parquet)")
     return con.execute(f"SELECT * FROM read_parquet('{Path(out).as_posix()}')").df()
 
@@ -23,8 +23,9 @@ def main():
     if missing(d):
         print("thiếu CSV, chạy scripts/get_data.py trước", file=sys.stderr)
         return 1
-    out = d.parent / "features.parquet"
-    df = build(d, out)
+    v2 = "v2" in sys.argv[1:]  # python scripts/build_features.py v2
+    out = d.parent / ("features_v2.parquet" if v2 else "features.parquet")
+    df = build(d, out, "features_v2.sql" if v2 else "features.sql")
     print(f"{out}: {len(df)} dòng, {df.shape[1] - 1} feature")
     return 0
 
