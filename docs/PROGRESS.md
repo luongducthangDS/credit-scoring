@@ -23,3 +23,7 @@
   Chạy thật: 128 cột đầu vào như scorecard (không lọc IV); cấu hình tốt nhất num_leaves 31, min_child 100, l2 10, lr 0.03, 630 vòng →
   valid Gini 0.53362, KS 0.4035, AUC 0.76681 (`reports/lgbm_valid.json`, đủ 6 cấu hình). `reports/shap_top20.csv`: mean|SHAP| trên mẫu 5000 dòng valid
   (seed 42); top: EXT_SOURCE_3/2/1. Chỉ nạp train+valid. Test: `tests/test_lgbm.py`. Hàm `fit_lgbm/prep` dùng lại ở C6. Next: C6.
+- 2026-12-16 C6 xong: `scripts/final_test.py` chạy MỘT lần (từ chối chạy lại nếu `reports/test_final.json` đã có). Refit scorecard trên train; LightGBM
+  refit cấu hình tốt nhất từ `lgbm_valid.json`. Test (61503 dòng): scorecard Gini 0.50735, KS 0.37862, PSI 0.00016; LightGBM Gini 0.53999, KS 0.40398,
+  PSI 0.00026; kèm bad rate theo decile (`reports/test_final.json`). PSI = điểm train vs test, biên 10 bin theo phân vị train (LGBM: xác suất bad đảo dấu,
+  train là điểm in-sample). Không sửa mô hình sau bước này. Test: `tests/test_final_test.py`. Next: C7.

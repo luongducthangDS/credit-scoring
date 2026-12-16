@@ -11,7 +11,7 @@
   lọc IV (ghi ngưỡng và lý do), logistic regression, quy ra điểm. Xuất `reports/scorecard_table.csv`, `reports/scorecard_valid.json` (AUC, Gini, KS).
 - [x] **C5 LightGBM**: train trên train, early stopping trên valid. Xuất `reports/lgbm_valid.json` cùng metric, `reports/shap_top20.csv`.
   Không tuning lớn: tối đa 10 cấu hình, ghi lại hết.
-- [ ] **C6 Test khoá (một lần)**: cả hai mô hình trên test. `reports/test_final.json`: AUC, Gini, KS, PSI (điểm train vs test, 10 bin),
+- [x] **C6 Test khoá (một lần)**: cả hai mô hình trên test. `reports/test_final.json`: AUC, Gini, KS, PSI (điểm train vs test, 10 bin),
   bad rate theo decile. Không sửa mô hình sau bước này.
 - [ ] **C7 Ngưỡng cắt**: đường tỷ lệ duyệt vs bad rate cho cả hai mô hình trên valid; bảng tại 50/60/70/80% duyệt → `reports/cutoff.json` + ảnh PNG.
 - [ ] **C8 README**: kiến trúc 1 sơ đồ text, bảng kết quả (mọi số trỏ tới file report), đoạn "Quyết định" (chọn mô hình nào cho production,
