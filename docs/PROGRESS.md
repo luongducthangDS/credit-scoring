@@ -19,3 +19,7 @@
   (`reports/scorecard_valid.json`, bảng điểm `reports/scorecard_table.csv`). Chỉ nạp train+valid, không đụng test. Test: `tests/test_scorecard.py`.
   Chạy: `HC_DATA=<dir> python scripts/scorecard.py` (features.parquet mặc định ở `<HC_DATA>/../`, hoặc `HC_FEATURES`). Hàm `fit_scorecard/score` dùng lại ở C6.
   Next: C5.
+- 2026-12-16 C5 xong: `scripts/lgbm.py` (6 cấu hình tay, early stopping 100 vòng trên valid, chọn theo valid AUC; cột categorical -> category theo train).
+  Chạy thật: 128 cột đầu vào như scorecard (không lọc IV); cấu hình tốt nhất num_leaves 31, min_child 100, l2 10, lr 0.03, 630 vòng →
+  valid Gini 0.53362, KS 0.4035, AUC 0.76681 (`reports/lgbm_valid.json`, đủ 6 cấu hình). `reports/shap_top20.csv`: mean|SHAP| trên mẫu 5000 dòng valid
+  (seed 42); top: EXT_SOURCE_3/2/1. Chỉ nạp train+valid. Test: `tests/test_lgbm.py`. Hàm `fit_lgbm/prep` dùng lại ở C6. Next: C6.

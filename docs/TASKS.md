@@ -9,7 +9,7 @@
 - [x] **C3 Chia tập**: train/valid/test 60/20/20 stratified theo TARGET, seed 42, lưu id vào `data/splits/*.csv` (commit). Test khoá từ đây.
 - [x] **C4 Scorecard**: binning (ưu tiên thư viện chuẩn như optbinning nếu cài được, không thì tự viết WoE gọn) trên train,
   lọc IV (ghi ngưỡng và lý do), logistic regression, quy ra điểm. Xuất `reports/scorecard_table.csv`, `reports/scorecard_valid.json` (AUC, Gini, KS).
-- [ ] **C5 LightGBM**: train trên train, early stopping trên valid. Xuất `reports/lgbm_valid.json` cùng metric, `reports/shap_top20.csv`.
+- [x] **C5 LightGBM**: train trên train, early stopping trên valid. Xuất `reports/lgbm_valid.json` cùng metric, `reports/shap_top20.csv`.
   Không tuning lớn: tối đa 10 cấu hình, ghi lại hết.
 - [ ] **C6 Test khoá (một lần)**: cả hai mô hình trên test. `reports/test_final.json`: AUC, Gini, KS, PSI (điểm train vs test, 10 bin),
   bad rate theo decile. Không sửa mô hình sau bước này.
