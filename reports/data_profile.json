@@ -1,0 +1,114 @@
+{
+  "rows": {
+    "application_train": 307511,
+    "bureau": 1716428,
+    "bureau_balance": 27299925,
+    "previous_application": 1670214,
+    "installments_payments": 13605401,
+    "POS_CASH_balance": 10001358,
+    "credit_card_balance": 3840312
+  },
+  "target_rate": 0.08072881945686496,
+  "top_missing": [
+    {
+      "table": "previous_application",
+      "column": "RATE_INTEREST_PRIMARY",
+      "missing_rate": 0.9964369835242669
+    },
+    {
+      "table": "previous_application",
+      "column": "RATE_INTEREST_PRIVILEGED",
+      "missing_rate": 0.9964369835242669
+    },
+    {
+      "table": "bureau",
+      "column": "AMT_ANNUITY",
+      "missing_rate": 0.714734902949614
+    },
+    {
+      "table": "application_train",
+      "column": "COMMONAREA_AVG",
+      "missing_rate": 0.6987229725115525
+    },
+    {
+      "table": "application_train",
+      "column": "COMMONAREA_MODE",
+      "missing_rate": 0.6987229725115525
+    },
+    {
+      "table": "application_train",
+      "column": "COMMONAREA_MEDI",
+      "missing_rate": 0.6987229725115525
+    },
+    {
+      "table": "application_train",
+      "column": "NONLIVINGAPARTMENTS_AVG",
+      "missing_rate": 0.6943296337366793
+    },
+    {
+      "table": "application_train",
+      "column": "NONLIVINGAPARTMENTS_MODE",
+      "missing_rate": 0.6943296337366793
+    },
+    {
+      "table": "application_train",
+      "column": "NONLIVINGAPARTMENTS_MEDI",
+      "missing_rate": 0.6943296337366793
+    },
+    {
+      "table": "application_train",
+      "column": "FONDKAPREMONT_MODE",
+      "missing_rate": 0.6838617155158677
+    },
+    {
+      "table": "application_train",
+      "column": "LIVINGAPARTMENTS_AVG",
+      "missing_rate": 0.6835495315614726
+    },
+    {
+      "table": "application_train",
+      "column": "LIVINGAPARTMENTS_MODE",
+      "missing_rate": 0.6835495315614726
+    },
+    {
+      "table": "application_train",
+      "column": "LIVINGAPARTMENTS_MEDI",
+      "missing_rate": 0.6835495315614726
+    },
+    {
+      "table": "application_train",
+      "column": "FLOORSMIN_AVG",
+      "missing_rate": 0.6784862980511266
+    },
+    {
+      "table": "application_train",
+      "column": "FLOORSMIN_MODE",
+      "missing_rate": 0.6784862980511266
+    },
+    {
+      "table": "application_train",
+      "column": "FLOORSMIN_MEDI",
+      "missing_rate": 0.6784862980511266
+    },
+    {
+      "table": "application_train",
+      "column": "YEARS_BUILD_AVG",
+      "missing_rate": 0.6649778381911542
+    },
+    {
+      "table": "application_train",
+      "column": "YEARS_BUILD_MODE",
+      "missing_rate": 0.6649778381911542
+    },
+    {
+      "table": "application_train",
+      "column": "YEARS_BUILD_MEDI",
+      "missing_rate": 0.6649778381911542
+    },
+    {
+      "table": "application_train",
+      "column": "OWN_CAR_AGE",
+      "missing_rate": 0.6599081008484249
+    }
+  ]
+}

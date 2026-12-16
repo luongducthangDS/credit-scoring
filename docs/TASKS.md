@@ -1,6 +1,6 @@
 # TASKS — làm từ trên xuống, mỗi lượt đúng một việc
 
-- [ ] **C1 Dữ liệu**: `scripts/get_data.py` kiểm tra đủ 7 CSV trong `HC_DATA`; thiếu thì thử bản mirror công khai không cần đăng nhập
+- [x] **C1 Dữ liệu**: `scripts/get_data.py` kiểm tra đủ 7 CSV trong `HC_DATA`; thiếu thì thử bản mirror công khai không cần đăng nhập
   (HuggingFace...), vẫn không có thì in hướng dẫn tải Kaggle và thoát mã ≠ 0. Viết `docs/DATA.md` (nguồn, license, kích thước).
   Sinh `reports/data_profile.json`: số dòng mỗi bảng, tỷ lệ TARGET=1, top 20 cột thiếu nhiều nhất.
 - [ ] **C2 SQL features**: thư mục `sql/` chạy bằng DuckDB đọc thẳng CSV (không nạp hết vào pandas). Tổng hợp các bảng phụ về
