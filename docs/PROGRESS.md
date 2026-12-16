@@ -13,3 +13,9 @@
 - 2026-12-16 C3 xong: `scripts/split.py` (train_test_split 2 lần, seed 42, stratify TARGET) → `data/splits/{train,valid,test}.csv`
   (chỉ SK_ID_CURR, commit). Chạy thật: 184506/61502/61503, bad rate 0.08073 mỗi tập. Test: `tests/test_split.py`.
   Test khoá từ đây: chỉ dùng ở C6. Next: C4.
+- 2026-12-16 C4 xong: `scripts/scorecard.py` (tự viết WoE vì optbinning không cài được; numeric 10 bin quantile, mỗi bin ≥5%, NaN thành bin riêng;
+  categorical nhóm hiếm <1% → OTHER; làm mượt 0.5). Lọc IV trong [0.02, 0.5] (<0.02 không phân biệt, >0.5 nghi rò rỉ) rồi bỏ biến
+  tương quan WoE ≥0.8. Chạy thật: 128 ứng viên (cột application_train + 8 feature SQL) → 28 biến; valid Gini 0.49606, KS 0.37501, AUC 0.74803
+  (`reports/scorecard_valid.json`, bảng điểm `reports/scorecard_table.csv`). Chỉ nạp train+valid, không đụng test. Test: `tests/test_scorecard.py`.
+  Chạy: `HC_DATA=<dir> python scripts/scorecard.py` (features.parquet mặc định ở `<HC_DATA>/../`, hoặc `HC_FEATURES`). Hàm `fit_scorecard/score` dùng lại ở C6.
+  Next: C5.
