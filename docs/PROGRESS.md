@@ -31,3 +31,5 @@
   Bad rate nhóm được duyệt tại 50/60/70/80% duyệt: scorecard 0.03011/0.03493/0.04132/0.05038; LightGBM 0.02667/0.03198/0.03884/0.04788
   (nền 0.08073) → `reports/cutoff.json`, `reports/cutoff.png`. Gotcha: LightGBM early stopping dùng valid nên số hơi lạc quan (ghi trong json).
   Test: `tests/test_cutoff.py`. Next: C8.
+- 2026-12-16 C8 xong: `README.md` (sơ đồ, bảng kết quả trỏ tới `reports/*`, Quyết định: scorecard cho production, LightGBM hơn 0.033 Gini test; Hạn chế; 5 câu hỏi).
+  Mọi số lấy từ reports/*.json. Chưa có `cs.run_all` như PRD nhắc (ghi trong Hạn chế). Hết việc trong TASKS.
