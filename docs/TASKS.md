@@ -31,6 +31,6 @@ dù PRD yêu cầu. Test khoá đã được xem MỘT lần với v1. Mọi vi�
 - [x] **C11 Test v2 và README**: thêm `--tag` cho `scripts/final_test.py` (mặc định `v1`, giữ guard "chạy một lần" theo từng tag), chạy `--tag v2` đúng một lần →
   `reports/test_final_v2.json`; `test_final.json` của v1 KHÔNG đổi. README: bảng v1 và v2 cạnh nhau, ghi rõ test từng được xem với v1 trước khi làm v2
   nên số test v2 có thể hơi lạc quan; cập nhật đoạn "Quyết định" bằng số mới (nếu quyết định đổi thì nói vì sao).
-- [ ] **C12 Một lệnh chạy lại + kiểm số**: `python -m cs.run_all` chạy get_data → features → split(đọc id đã commit) → scorecard → lgbm → cutoff (KHÔNG chạy final_test).
+- [x] **C12 Một lệnh chạy lại + kiểm số**: `python -m cs.run_all` chạy get_data → features → split(đọc id đã commit) → scorecard → lgbm → cutoff (KHÔNG chạy final_test).
   Test smoke trên fixture. Thêm test đọc `reports/*.json` và so với các con số trong README. Sửa mặc định `HC_DATA` trong AGENTS.md
   (đang sai khi chạy trong worktree `_night`: ra `_night/_night/...`): ưu tiên biến môi trường, nếu không có thì tìm lên các thư mục cha.

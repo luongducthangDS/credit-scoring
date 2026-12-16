@@ -43,3 +43,6 @@
 - 2026-12-17 C11 xong: `scripts/final_test.py --tag <tag>` (mặc định v1; guard một lần theo tag, file `test_final_<tag>.json`). Chạy `--tag v2` đúng một lần:
   test Gini scorecard 0.52756, LightGBM 0.56315 (v1: 0.50735 / 0.53999), KS 0.39799 / 0.42844, PSI 0.00026 / 0.00046 (`reports/test_final_v2.json`). `test_final.json` v1 không đổi.
   README: bảng v1/v2 cạnh nhau, ghi chú test từng được xem với v1; quyết định vẫn là scorecard (LightGBM hơn 0.036 Gini). Cutoff vẫn v1. Next: C12.
+- 2026-12-17 C12 xong: `cs/run_all.py` (`python -m cs.run_all`): get_data → features v1+v2 → split (giữ id đã commit, chỉ chia nếu chưa có) → scorecard/lgbm v1 và v2 → cutoff (v1) → `v1_vs_v2_valid.json`; KHÔNG chạy final_test.
+  Cho smoke test, `run_all(data, root)` gán lại `ROOT` của các script sang thư mục tạm. `get_data.data_dir()` ưu tiên `HC_DATA`, không có thì tìm lên thư mục cha (sửa gotcha `_night/_night`); AGENTS.md đã cập nhật.
+  Test: `tests/test_run_all.py` (smoke trên fixture tự sinh, tái dùng split, data_dir, và README khớp reports/*.json). Chưa chạy `run_all` trên dữ liệu thật (mất vài phút + sẽ ghi đè reports/ bằng kết quả tái tạo). Hết việc trong TASKS.

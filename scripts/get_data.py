@@ -19,8 +19,16 @@ KAGGLE_HELP = ("Tải tay: kaggle competitions download -c home-credit-default-r
                "(cần chấp nhận luật cuộc thi), giải nén 7 CSV vào {}")
 
 
-def data_dir():
-    return Path(os.environ.get("HC_DATA", DEFAULT_DIR)).resolve()
+def data_dir(start=ROOT):
+    """HC_DATA nếu có; không thì tìm lên các thư mục cha một thư mục `_night/cache/credit-scoring/home-credit` hoặc
+    `cache/credit-scoring/home-credit` (chạy được cả ở worktree `_night/wt/...`); không thấy thì dùng DEFAULT_DIR."""
+    if os.environ.get("HC_DATA"):
+        return Path(os.environ["HC_DATA"]).resolve()
+    for p in [Path(start).resolve(), *Path(start).resolve().parents]:
+        for rel in ("_night/cache/credit-scoring/home-credit", "cache/credit-scoring/home-credit"):
+            if (p / rel).is_dir():
+                return p / rel
+    return DEFAULT_DIR.resolve()
 
 
 def missing(d):

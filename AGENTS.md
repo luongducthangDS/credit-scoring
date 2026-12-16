@@ -1,8 +1,9 @@
 # credit-scoring — luật cho agent
 
 - Đọc `docs/PRD.md` rồi `docs/TASKS.md`. Làm việc mở trên cùng trước.
-- Dữ liệu thô KHÔNG nằm trong repo. Đường dẫn lấy từ biến môi trường `HC_DATA`,
-  mặc định `../../_night/cache/credit-scoring/home-credit` (tính từ gốc repo; worktree đêm thì dùng thư mục cache được giao trong prompt).
+- Dữ liệu thô KHÔNG nằm trong repo. Đường dẫn lấy từ biến môi trường `HC_DATA`;
+  không có thì `scripts/get_data.py:data_dir()` tìm lên các thư mục cha một thư mục `_night/cache/credit-scoring/home-credit` (hoặc `cache/credit-scoring/home-credit`),
+  chạy được cả ở worktree `_night/wt/...`. Các script riêng lẻ (scorecard, lgbm, cutoff, final_test, split) vẫn đòi `HC_DATA` tường minh; `python -m cs.run_all` thì không.
 - Test không được cần dữ liệu thật: dùng fixture CSV nhỏ tự sinh trong `tests/`. `pytest -q` phải chạy < 60 giây.
 - Tập test khoá: chia một lần (seed cố định), lưu id vào `data/splits/` (commit), không dùng test để chọn feature, binning hay tham số.
   Chỉ chạy trên test ở việc C6, một lần.

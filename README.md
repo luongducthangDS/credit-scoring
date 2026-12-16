@@ -6,6 +6,7 @@ scorecard giải thích được, challenger LightGBM, đánh giá bằng Gini/K
 ## Kiến trúc
 
 ```
+`python -m cs.run_all` = get_data → features v1+v2 → split (dùng id đã commit) → scorecard/lgbm v1,v2 → cutoff (không final_test)
 CSV thô (HC_DATA, ngoài repo)
   └─ scripts/get_data.py ──► reports/data_profile.json
   └─ sql/features.sql (DuckDB) ◄─ scripts/build_features.py ─► features.parquet (cache, 8 feature, 1 dòng/SK_ID_CURR)
@@ -56,7 +57,7 @@ mô hình hộp đen kèm SHAP (`reports/shap_top20.csv`) và có quy trình ki�
 - Không có ngày nộp hồ sơ → không validate out-of-time; PSI ở đây là train vs test cùng thời kỳ nên gần 0 là điều dễ hiểu, không chứng minh ổn định theo thời gian.
 - Dữ liệu Home Credit (nhiều nước), không phải khách hàng Việt Nam.
 - Không reject inference: chỉ có nhãn của hồ sơ đã được duyệt, bad rate "nhóm bị từ chối" chỉ là phép tính trên mẫu đã có nhãn.
-- Tuning LightGBM nhỏ (6 cấu hình); cutoff chưa tính lại cho v2; không có `run_all`, mỗi bước chạy bằng script riêng.
+- Tuning LightGBM nhỏ (6 cấu hình); cutoff chưa tính lại cho v2; `python -m cs.run_all` chạy lại mọi bước trừ `final_test` (test khoá chạy tay một lần theo tag).
 
 ## 5 câu hỏi phỏng vấn
 
