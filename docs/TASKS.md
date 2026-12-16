@@ -16,3 +16,21 @@
 - [x] **C7 Ngưỡng cắt**: đường tỷ lệ duyệt vs bad rate cho cả hai mô hình trên valid; bảng tại 50/60/70/80% duyệt → `reports/cutoff.json` + ảnh PNG.
 - [x] **C8 README**: kiến trúc 1 sơ đồ text, bảng kết quả (mọi số trỏ tới file report), đoạn "Quyết định" (chọn mô hình nào cho production,
   đổi lại mất bao nhiêu Gini, vì sao), "Hạn chế" (không OOT, dữ liệu không phải Việt Nam, không reject inference), 5 câu hỏi phỏng vấn có trả lời ngắn.
+
+## Vòng 2 (17/12): nâng cấp feature, giữ test trung thực
+Bối cảnh: v1 chỉ có 8 feature SQL, dùng 5/7 bảng (chưa dùng `previous_application`, `credit_card_balance`) và SQL chưa có window function
+dù PRD yêu cầu. Test khoá đã được xem MỘT lần với v1. Mọi việc dưới đây chỉ được chọn feature/bin/tham số bằng train + valid.
+
+- [ ] **C9 Feature v2 (SQL)**: tạo `sql/features_v2.sql` (giữ nguyên v1). Dùng thêm `previous_application` (tỷ lệ bị từ chối, chênh lệch tiền đề nghị/được duyệt),
+  `credit_card_balance` (mức sử dụng hạn mức, DPD tối đa), và thêm từ `bureau` (tổng dư nợ, số khoản quá hạn). BẮT BUỘC ≥ 3 chỗ dùng window function
+  (`OVER`): ví dụ xu hướng trễ hạn 3 tháng so với 12 tháng, N kỳ trả gần nhất bằng `row_number`, `rank`/`lag` trên chuỗi khoản vay.
+  Tổng ≥ 25 feature. Chỉ dùng thông tin trước ngày nộp hồ sơ (`DAYS_* <= 0`), ghi rõ cách kiểm rò rỉ trong `docs/DATA.md`.
+  Test fixture nhỏ tự sinh cho từng nhóm feature, kể cả ca biên (không có lịch sử, một kỳ duy nhất).
+- [ ] **C10 Train lại v2 (chỉ train/valid)**: scorecard v2 và LightGBM v2 trên features v2, xuất `reports/scorecard_v2_valid.json`, `reports/lgbm_v2_valid.json`
+  và bảng so với v1 trên valid. KHÔNG đọc test. Mức tăng Gini valid dưới 0.005 thì nói thẳng là không đáng kể, đừng tô vẽ. Tối đa 10 cấu hình LightGBM.
+- [ ] **C11 Test v2 và README**: thêm `--tag` cho `scripts/final_test.py` (mặc định `v1`, giữ guard "chạy một lần" theo từng tag), chạy `--tag v2` đúng một lần →
+  `reports/test_final_v2.json`; `test_final.json` của v1 KHÔNG đổi. README: bảng v1 và v2 cạnh nhau, ghi rõ test từng được xem với v1 trước khi làm v2
+  nên số test v2 có thể hơi lạc quan; cập nhật đoạn "Quyết định" bằng số mới (nếu quyết định đổi thì nói vì sao).
+- [ ] **C12 Một lệnh chạy lại + kiểm số**: `python -m cs.run_all` chạy get_data → features → split(đọc id đã commit) → scorecard → lgbm → cutoff (KHÔNG chạy final_test).
+  Test smoke trên fixture. Thêm test đọc `reports/*.json` và so với các con số trong README. Sửa mặc định `HC_DATA` trong AGENTS.md
+  (đang sai khi chạy trong worktree `_night`: ra `_night/_night/...`): ưu tiên biến môi trường, nếu không có thì tìm lên các thư mục cha.
