@@ -3,7 +3,7 @@
 - [x] **C1 Dữ liệu**: `scripts/get_data.py` kiểm tra đủ 7 CSV trong `HC_DATA`; thiếu thì thử bản mirror công khai không cần đăng nhập
   (HuggingFace...), vẫn không có thì in hướng dẫn tải Kaggle và thoát mã ≠ 0. Viết `docs/DATA.md` (nguồn, license, kích thước).
   Sinh `reports/data_profile.json`: số dòng mỗi bảng, tỷ lệ TARGET=1, top 20 cột thiếu nhiều nhất.
-- [ ] **C2 SQL features**: thư mục `sql/` chạy bằng DuckDB đọc thẳng CSV (không nạp hết vào pandas). Tổng hợp các bảng phụ về
+- [x] **C2 SQL features**: thư mục `sql/` chạy bằng DuckDB đọc thẳng CSV (không nạp hết vào pandas). Tổng hợp các bảng phụ về
   `SK_ID_CURR`; có ít nhất: số kỳ trả trễ trong 3/6/12 tháng gần nhất, tỷ lệ trả thiếu, DPD tối đa từ bureau_balance/POS,
   số khoản vay đang mở. Ghi `features.parquet` vào thư mục cache (không commit). Test trên fixture nhỏ tự sinh kiểm từng feature đếm đúng.
 - [ ] **C3 Chia tập**: train/valid/test 60/20/20 stratified theo TARGET, seed 42, lưu id vào `data/splits/*.csv` (commit). Test khoá từ đây.
