@@ -1,0 +1,38 @@
+{
+  "scorecard": {
+    "v1": {
+      "auc": 0.74803,
+      "gini": 0.49606,
+      "ks": 0.37501
+    },
+    "v2": {
+      "auc": 0.75801,
+      "gini": 0.51602,
+      "ks": 0.39358
+    },
+    "gini_gain": 0.01996,
+    "material": true,
+    "source": [
+      "scorecard_valid.json",
+      "scorecard_v2_valid.json"
+    ]
+  },
+  "lgbm": {
+    "v1": {
+      "auc": 0.76681,
+      "gini": 0.53362,
+      "ks": 0.4035
+    },
+    "v2": {
+      "auc": 0.77859,
+      "gini": 0.55718,
+      "ks": 0.41745
+    },
+    "gini_gain": 0.02356,
+    "material": true,
+    "source": [
+      "lgbm_valid.json",
+      "lgbm_v2_valid.json"
+    ]
+  }
+}

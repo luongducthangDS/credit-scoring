@@ -1,0 +1,96 @@
+{
+  "model": "LightGBM",
+  "n_features": 155,
+  "selection": "valid AUC cao nhất; early stopping 100 vòng trên valid",
+  "best": {
+    "params": {
+      "num_leaves": 31,
+      "min_child_samples": 100,
+      "lambda_l2": 10,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 888,
+    "valid": {
+      "auc": 0.77859,
+      "gini": 0.55718,
+      "ks": 0.41745
+    }
+  },
+  "configs": [
+    {
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 100
+      },
+      "best_iteration": 698,
+      "valid": {
+        "auc": 0.77652,
+        "gini": 0.55305,
+        "ks": 0.41887
+      }
+    },
+    {
+      "params": {
+        "num_leaves": 31,
+        "min_child_samples": 100
+      },
+      "best_iteration": 404,
+      "valid": {
+        "auc": 0.7764,
+        "gini": 0.55281,
+        "ks": 0.41397
+      }
+    },
+    {
+      "params": {
+        "num_leaves": 31,
+        "min_child_samples": 300
+      },
+      "best_iteration": 433,
+      "valid": {
+        "auc": 0.77636,
+        "gini": 0.55272,
+        "ks": 0.4146
+      }
+    },
+    {
+      "params": {
+        "num_leaves": 63,
+        "min_child_samples": 300
+      },
+      "best_iteration": 270,
+      "valid": {
+        "auc": 0.77653,
+        "gini": 0.55307,
+        "ks": 0.41533
+      }
+    },
+    {
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 300,
+        "lambda_l2": 10
+      },
+      "best_iteration": 692,
+      "valid": {
+        "auc": 0.77691,
+        "gini": 0.55382,
+        "ks": 0.41456
+      }
+    },
+    {
+      "params": {
+        "num_leaves": 31,
+        "min_child_samples": 100,
+        "lambda_l2": 10,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 888,
+      "valid": {
+        "auc": 0.77859,
+        "gini": 0.55718,
+        "ks": 0.41745
+      }
+    }
+  ]
+}

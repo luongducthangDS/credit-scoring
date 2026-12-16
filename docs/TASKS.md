@@ -26,7 +26,7 @@ dù PRD yêu cầu. Test khoá đã được xem MỘT lần với v1. Mọi vi�
   (`OVER`): ví dụ xu hướng trễ hạn 3 tháng so với 12 tháng, N kỳ trả gần nhất bằng `row_number`, `rank`/`lag` trên chuỗi khoản vay.
   Tổng ≥ 25 feature. Chỉ dùng thông tin trước ngày nộp hồ sơ (`DAYS_* <= 0`), ghi rõ cách kiểm rò rỉ trong `docs/DATA.md`.
   Test fixture nhỏ tự sinh cho từng nhóm feature, kể cả ca biên (không có lịch sử, một kỳ duy nhất).
-- [ ] **C10 Train lại v2 (chỉ train/valid)**: scorecard v2 và LightGBM v2 trên features v2, xuất `reports/scorecard_v2_valid.json`, `reports/lgbm_v2_valid.json`
+- [x] **C10 Train lại v2 (chỉ train/valid)**: scorecard v2 và LightGBM v2 trên features v2, xuất `reports/scorecard_v2_valid.json`, `reports/lgbm_v2_valid.json`
   và bảng so với v1 trên valid. KHÔNG đọc test. Mức tăng Gini valid dưới 0.005 thì nói thẳng là không đáng kể, đừng tô vẽ. Tối đa 10 cấu hình LightGBM.
 - [ ] **C11 Test v2 và README**: thêm `--tag` cho `scripts/final_test.py` (mặc định `v1`, giữ guard "chạy một lần" theo từng tag), chạy `--tag v2` đúng một lần →
   `reports/test_final_v2.json`; `test_final.json` của v1 KHÔNG đổi. README: bảng v1 và v2 cạnh nhau, ghi rõ test từng được xem với v1 trước khi làm v2

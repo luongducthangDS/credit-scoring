@@ -36,3 +36,7 @@
 - 2026-12-17 C9 xong: `sql/features_v2.sql` (27 feature mới: installments 6, previous_application 7, credit_card 7, bureau 7; 4 chỗ dùng window `OVER`:
   row_number x3, lag x1). `scripts/build_features.py v2` → `<cache>/features_v2.parquet` (chạy thật 307511 dòng, ~1,5 phút). v1 giữ nguyên.
   Test: `tests/test_features_v2.py` (ca biên: không lịch sử, một bản ghi, bản ghi sau mốc). Chưa train gì, chưa đụng test khoá. Next: C10.
+- 2026-12-17 C10 xong: `python scripts/scorecard.py v2` / `scripts/lgbm.py v2` (v2 = 8 cột v1 + 27 cột v2, 155 ứng viên) rồi `scripts/compare_v2.py`.
+  Valid: scorecard Gini 0.49606 -> 0.51602 (+0.01996, chọn 43 biến), LightGBM 0.53362 -> 0.55718 (+0.02356, 888 vòng, 6 cấu hình, cùng cấu hình tốt nhất).
+  Cả hai vượt ngưỡng 0.005. Nguồn: `reports/scorecard_v2_valid.json`, `reports/lgbm_v2_valid.json`, `reports/v1_vs_v2_valid.json` (+ `scorecard_table_v2.csv`, `shap_top20_v2.csv`).
+  Không đọc test. LightGBM early stopping dùng valid nên số valid hơi lạc quan (như v1). Test: `tests/test_compare_v2.py`. Next: C11.

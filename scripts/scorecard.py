@@ -113,25 +113,34 @@ def metrics(y, s):
     return {"auc": round(auc, 5), "gini": round(2 * auc - 1, 5), "ks": round(ks_stat(y, s), 5)}
 
 
+def feature_paths(data, tag="v1"):
+    """v1: features.parquet; v2: v1 + features_v2.parquet (v2 là tập mở rộng, nên giữ cả 8 cột v1)."""
+    p = Path(data).parent
+    return [p / "features.parquet"] + ([p / "features_v2.parquet"] if tag == "v2" else [])
+
+
 def load(data, feat_path, splits):
-    app = pd.read_csv(Path(data) / "application_train.csv")
-    df = app.merge(pd.read_parquet(feat_path), on="SK_ID_CURR", how="left")
+    """feat_path: một đường dẫn hoặc danh sách parquet, join theo SK_ID_CURR."""
+    df = pd.read_csv(Path(data) / "application_train.csv")
+    for f in ([feat_path] if isinstance(feat_path, (str, Path)) else feat_path):
+        df = df.merge(pd.read_parquet(f), on="SK_ID_CURR", how="left")
     return {k: df[df["SK_ID_CURR"].isin(pd.read_csv(splits / f"{k}.csv")["SK_ID_CURR"])].reset_index(drop=True)
             for k in ("train", "valid")}  # cố ý không nạp test
 
 
-def main(data, feat_path):
+def main(data, feat_path, tag="v1"):
+    sfx = "" if tag == "v1" else "_" + tag
     d = load(data, feat_path, ROOT / "data" / "splits")
     cols = [c for c in d["train"].columns if c not in ("SK_ID_CURR", "TARGET")]
     m = fit_scorecard(d["train"], d["train"]["TARGET"], cols)
     out = ROOT / "reports"
-    points_table(m).to_csv(out / "scorecard_table.csv", index=False)
+    points_table(m).to_csv(out / f"scorecard_table{sfx}.csv", index=False)
     res = {"model": "scorecard WoE + logistic regression", "pdo": PDO, "base_score": BASE_SCORE, "base_odds": BASE_ODDS,
            "iv_min": IV_MIN, "iv_max": IV_MAX, "corr_max": CORR_MAX, "n_candidate": len(cols),
            "n_selected": len(m["sel"]), "selected": m["sel"],
            "valid": metrics(d["valid"]["TARGET"], score(m, d["valid"])),
            "train": metrics(d["train"]["TARGET"], score(m, d["train"]))}
-    (out / "scorecard_valid.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out / f"scorecard{sfx}_valid.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("n_candidate", "n_selected", "valid", "train")}))
 
 
@@ -139,4 +148,5 @@ if __name__ == "__main__":
     data = os.environ.get("HC_DATA")
     if not data:
         sys.exit("Đặt HC_DATA tới thư mục chứa application_train.csv")
-    main(data, os.environ.get("HC_FEATURES", str(Path(data).parent / "features.parquet")))
+    tag = "v2" if "v2" in sys.argv[1:] else "v1"  # python scripts/scorecard.py [v2]
+    main(data, os.environ.get("HC_FEATURES") or feature_paths(data, tag), tag)
