@@ -24,3 +24,9 @@ def test_decile_and_evaluate():
     assert d[0]["bad_rate"] > d[-1]["bad_rate"]
     e = evaluate(y, s, s)
     assert e["gini"] > 0.3 and e["psi_train_vs_test"] < 1e-9
+
+
+def test_out_path_per_tag():
+    from final_test import out_path
+    assert out_path("v1").name == "test_final.json"
+    assert out_path("v2").name == "test_final_v2.json"

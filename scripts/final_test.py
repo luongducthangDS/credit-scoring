@@ -1,5 +1,5 @@
 """C6: đánh giá test khoá, chạy MỘT lần. Refit cả hai mô hình trên train (valid chỉ để early stopping, cấu hình tốt nhất lấy từ
-reports/lgbm_valid.json), không sửa gì sau khi thấy test. Ghi reports/test_final.json; từ chối chạy lại nếu file đã có."""
+reports/lgbm_valid.json), không sửa gì sau khi thấy test. Ghi reports/test_final[_<tag>].json; từ chối chạy lại nếu file của tag đó đã có."""
 import json
 import os
 import sys
@@ -10,10 +10,14 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lgbm import fit_lgbm, prep  # noqa: E402
-from scorecard import fit_scorecard, metrics, score  # noqa: E402
+from scorecard import feature_paths, fit_scorecard, metrics, score  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports" / "test_final.json"
+
+
+def out_path(tag):
+    """v1 giữ tên cũ test_final.json; tag khác -> test_final_<tag>.json."""
+    return ROOT / "reports" / ("test_final.json" if tag == "v1" else f"test_final_{tag}.json")
 
 
 def psi(expected, actual, bins=10):
@@ -39,10 +43,13 @@ def evaluate(y_test, s_train, s_test):
             "decile_bad_rate": decile_bad_rate(y_test, s_test)}
 
 
-def main(data, feat_path):
+def main(data, feat_path, tag="v1"):
+    OUT = out_path(tag)
     if OUT.exists():
-        sys.exit(f"{OUT} đã tồn tại: test khoá chỉ chạy một lần.")
-    app = pd.read_csv(Path(data) / "application_train.csv").merge(pd.read_parquet(feat_path), on="SK_ID_CURR", how="left")
+        sys.exit(f"{OUT} đã tồn tại: test khoá chỉ chạy một lần cho mỗi tag.")
+    app = pd.read_csv(Path(data) / "application_train.csv")
+    for f in ([feat_path] if isinstance(feat_path, (str, Path)) else feat_path):
+        app = app.merge(pd.read_parquet(f), on="SK_ID_CURR", how="left")
     sp = {k: app[app["SK_ID_CURR"].isin(pd.read_csv(ROOT / "data" / "splits" / f"{k}.csv")["SK_ID_CURR"])].reset_index(drop=True)
           for k in ("train", "valid", "test")}
     tr, va, te = sp["train"], sp["valid"], sp["test"]
@@ -52,7 +59,7 @@ def main(data, feat_path):
     sc = fit_scorecard(tr, tr["TARGET"], cols)
     res["scorecard"] = evaluate(te["TARGET"], score(sc, tr), score(sc, te))
 
-    best = json.loads((ROOT / "reports" / "lgbm_valid.json").read_text(encoding="utf-8"))["best"]["params"]
+    best = json.loads((ROOT / "reports" / ("lgbm_valid.json" if tag == "v1" else f"lgbm_{tag}_valid.json")).read_text(encoding="utf-8"))["best"]["params"]
     model, run, _, _ = fit_lgbm(tr, va, cols, configs=[best])
     Xt, Xe = prep(tr, te, cols)
     s_tr = -model.predict(Xt, num_iteration=model.best_iteration)  # đảo dấu: điểm cao = ít rủi ro, như scorecard
@@ -67,4 +74,6 @@ if __name__ == "__main__":
     data = os.environ.get("HC_DATA")
     if not data:
         sys.exit("Đặt HC_DATA tới thư mục chứa application_train.csv")
-    main(data, os.environ.get("HC_FEATURES", str(Path(data).parent / "features.parquet")))
+    args = sys.argv[1:]
+    tag = args[args.index("--tag") + 1] if "--tag" in args else "v1"  # python scripts/final_test.py [--tag v2]
+    main(data, os.environ.get("HC_FEATURES") or feature_paths(data, tag), tag)

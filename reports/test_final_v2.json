@@ -1,0 +1,142 @@
+{
+  "n_test": 61503,
+  "bad_rate_test": 0.08073,
+  "scorecard": {
+    "auc": 0.76378,
+    "gini": 0.52756,
+    "ks": 0.39799,
+    "psi_train_vs_test": 0.00026,
+    "decile_bad_rate": [
+      {
+        "decile": 1,
+        "n": 6151,
+        "bad": 1667,
+        "bad_rate": 0.27101
+      },
+      {
+        "decile": 2,
+        "n": 6150,
+        "bad": 978,
+        "bad_rate": 0.15902
+      },
+      {
+        "decile": 3,
+        "n": 6150,
+        "bad": 620,
+        "bad_rate": 0.10081
+      },
+      {
+        "decile": 4,
+        "n": 6150,
+        "bad": 501,
+        "bad_rate": 0.08146
+      },
+      {
+        "decile": 5,
+        "n": 6151,
+        "bad": 376,
+        "bad_rate": 0.06113
+      },
+      {
+        "decile": 6,
+        "n": 6150,
+        "bad": 259,
+        "bad_rate": 0.04211
+      },
+      {
+        "decile": 7,
+        "n": 6150,
+        "bad": 204,
+        "bad_rate": 0.03317
+      },
+      {
+        "decile": 8,
+        "n": 6150,
+        "bad": 171,
+        "bad_rate": 0.0278
+      },
+      {
+        "decile": 9,
+        "n": 6150,
+        "bad": 117,
+        "bad_rate": 0.01902
+      },
+      {
+        "decile": 10,
+        "n": 6151,
+        "bad": 72,
+        "bad_rate": 0.01171
+      }
+    ]
+  },
+  "lightgbm": {
+    "auc": 0.78157,
+    "gini": 0.56315,
+    "ks": 0.42844,
+    "psi_train_vs_test": 0.00046,
+    "decile_bad_rate": [
+      {
+        "decile": 1,
+        "n": 6151,
+        "bad": 1813,
+        "bad_rate": 0.29475
+      },
+      {
+        "decile": 2,
+        "n": 6150,
+        "bad": 954,
+        "bad_rate": 0.15512
+      },
+      {
+        "decile": 3,
+        "n": 6150,
+        "bad": 645,
+        "bad_rate": 0.10488
+      },
+      {
+        "decile": 4,
+        "n": 6150,
+        "bad": 477,
+        "bad_rate": 0.07756
+      },
+      {
+        "decile": 5,
+        "n": 6151,
+        "bad": 322,
+        "bad_rate": 0.05235
+      },
+      {
+        "decile": 6,
+        "n": 6150,
+        "bad": 264,
+        "bad_rate": 0.04293
+      },
+      {
+        "decile": 7,
+        "n": 6150,
+        "bad": 176,
+        "bad_rate": 0.02862
+      },
+      {
+        "decile": 8,
+        "n": 6150,
+        "bad": 153,
+        "bad_rate": 0.02488
+      },
+      {
+        "decile": 9,
+        "n": 6150,
+        "bad": 97,
+        "bad_rate": 0.01577
+      },
+      {
+        "decile": 10,
+        "n": 6151,
+        "bad": 64,
+        "bad_rate": 0.0104
+      }
+    ],
+    "best_iteration": 888,
+    "valid_auc_refit": 0.77859
+  }
+}

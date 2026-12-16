@@ -40,3 +40,6 @@
   Valid: scorecard Gini 0.49606 -> 0.51602 (+0.01996, chọn 43 biến), LightGBM 0.53362 -> 0.55718 (+0.02356, 888 vòng, 6 cấu hình, cùng cấu hình tốt nhất).
   Cả hai vượt ngưỡng 0.005. Nguồn: `reports/scorecard_v2_valid.json`, `reports/lgbm_v2_valid.json`, `reports/v1_vs_v2_valid.json` (+ `scorecard_table_v2.csv`, `shap_top20_v2.csv`).
   Không đọc test. LightGBM early stopping dùng valid nên số valid hơi lạc quan (như v1). Test: `tests/test_compare_v2.py`. Next: C11.
+- 2026-12-17 C11 xong: `scripts/final_test.py --tag <tag>` (mặc định v1; guard một lần theo tag, file `test_final_<tag>.json`). Chạy `--tag v2` đúng một lần:
+  test Gini scorecard 0.52756, LightGBM 0.56315 (v1: 0.50735 / 0.53999), KS 0.39799 / 0.42844, PSI 0.00026 / 0.00046 (`reports/test_final_v2.json`). `test_final.json` v1 không đổi.
+  README: bảng v1/v2 cạnh nhau, ghi chú test từng được xem với v1; quyết định vẫn là scorecard (LightGBM hơn 0.036 Gini). Cutoff vẫn v1. Next: C12.
