@@ -1,0 +1,82 @@
+{
+  "set": "valid",
+  "n": 61502,
+  "bad_rate": 0.08073,
+  "note": "LightGBM dùng valid cho early stopping nên số trên valid hơi lạc quan; scorecard không dùng valid để fit.",
+  "scorecard": [
+    {
+      "target_approval": 0.5,
+      "cutoff_score": 568.4697,
+      "approval_rate": 0.5,
+      "bad_rate_approved": 0.03011,
+      "bad_rate_rejected": 0.13135,
+      "bad_captured_in_reject": 0.81349,
+      "lift_vs_no_model": 2.681
+    },
+    {
+      "target_approval": 0.6,
+      "cutoff_score": 561.14302,
+      "approval_rate": 0.60001,
+      "bad_rate_approved": 0.03493,
+      "bad_rate_rejected": 0.14943,
+      "bad_captured_in_reject": 0.74038,
+      "lift_vs_no_model": 2.311
+    },
+    {
+      "target_approval": 0.7,
+      "cutoff_score": 553.23258,
+      "approval_rate": 0.70001,
+      "bad_rate_approved": 0.04132,
+      "bad_rate_rejected": 0.17268,
+      "bad_captured_in_reject": 0.64169,
+      "lift_vs_no_model": 1.954
+    },
+    {
+      "target_approval": 0.8,
+      "cutoff_score": 544.20641,
+      "approval_rate": 0.80001,
+      "bad_rate_approved": 0.05038,
+      "bad_rate_rejected": 0.20211,
+      "bad_captured_in_reject": 0.5007,
+      "lift_vs_no_model": 1.602
+    }
+  ],
+  "lightgbm": [
+    {
+      "target_approval": 0.5,
+      "cutoff_score": -0.05016,
+      "approval_rate": 0.5,
+      "bad_rate_approved": 0.02667,
+      "bad_rate_rejected": 0.13479,
+      "bad_captured_in_reject": 0.83484,
+      "lift_vs_no_model": 3.027
+    },
+    {
+      "target_approval": 0.6,
+      "cutoff_score": -0.06456,
+      "approval_rate": 0.60001,
+      "bad_rate_approved": 0.03198,
+      "bad_rate_rejected": 0.15386,
+      "bad_captured_in_reject": 0.76234,
+      "lift_vs_no_model": 2.525
+    },
+    {
+      "target_approval": 0.7,
+      "cutoff_score": -0.08487,
+      "approval_rate": 0.70001,
+      "bad_rate_approved": 0.03884,
+      "bad_rate_rejected": 0.17848,
+      "bad_captured_in_reject": 0.66324,
+      "lift_vs_no_model": 2.079
+    },
+    {
+      "target_approval": 0.8,
+      "cutoff_score": -0.11847,
+      "approval_rate": 0.80001,
+      "bad_rate_approved": 0.04788,
+      "bad_rate_rejected": 0.21211,
+      "bad_captured_in_reject": 0.52548,
+      "lift_vs_no_model": 1.686
+    }
+  ]
+}

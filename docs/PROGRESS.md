@@ -27,3 +27,7 @@
   refit cấu hình tốt nhất từ `lgbm_valid.json`. Test (61503 dòng): scorecard Gini 0.50735, KS 0.37862, PSI 0.00016; LightGBM Gini 0.53999, KS 0.40398,
   PSI 0.00026; kèm bad rate theo decile (`reports/test_final.json`). PSI = điểm train vs test, biên 10 bin theo phân vị train (LGBM: xác suất bad đảo dấu,
   train là điểm in-sample). Không sửa mô hình sau bước này. Test: `tests/test_final_test.py`. Next: C7.
+- 2026-12-16 C7 xong: `scripts/cutoff.py` trên VALID (không đụng test): scorecard refit trên train, LightGBM refit cấu hình tốt nhất. Duyệt = điểm >= ngưỡng.
+  Bad rate nhóm được duyệt tại 50/60/70/80% duyệt: scorecard 0.03011/0.03493/0.04132/0.05038; LightGBM 0.02667/0.03198/0.03884/0.04788
+  (nền 0.08073) → `reports/cutoff.json`, `reports/cutoff.png`. Gotcha: LightGBM early stopping dùng valid nên số hơi lạc quan (ghi trong json).
+  Test: `tests/test_cutoff.py`. Next: C8.

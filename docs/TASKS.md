@@ -13,6 +13,6 @@
   Không tuning lớn: tối đa 10 cấu hình, ghi lại hết.
 - [x] **C6 Test khoá (một lần)**: cả hai mô hình trên test. `reports/test_final.json`: AUC, Gini, KS, PSI (điểm train vs test, 10 bin),
   bad rate theo decile. Không sửa mô hình sau bước này.
-- [ ] **C7 Ngưỡng cắt**: đường tỷ lệ duyệt vs bad rate cho cả hai mô hình trên valid; bảng tại 50/60/70/80% duyệt → `reports/cutoff.json` + ảnh PNG.
+- [x] **C7 Ngưỡng cắt**: đường tỷ lệ duyệt vs bad rate cho cả hai mô hình trên valid; bảng tại 50/60/70/80% duyệt → `reports/cutoff.json` + ảnh PNG.
 - [ ] **C8 README**: kiến trúc 1 sơ đồ text, bảng kết quả (mọi số trỏ tới file report), đoạn "Quyết định" (chọn mô hình nào cho production,
   đổi lại mất bao nhiêu Gini, vì sao), "Hạn chế" (không OOT, dữ liệu không phải Việt Nam, không reject inference), 5 câu hỏi phỏng vấn có trả lời ngắn.
