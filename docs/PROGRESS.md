@@ -52,3 +52,4 @@
 - 2026-12-19 S0 nhãn: thêm nhãn tiếng Việt cho 22 biến còn lại trong `app/main.py:LABELS`; test mọi biến của bảng điểm đều có nhãn. Còn: RAM docker (daemon tắt), fairness, deploy.
 - 2026-12-19 S0 fairness: `scripts/fairness.py` đo trên valid (bảng điểm của app, ngưỡng 70% duyệt) theo giới tính, nhóm tuổi, học vấn, loại thu nhập → `reports/fairness_v2.json`.
   Kết quả: AIR (tỷ lệ duyệt / nhóm cao nhất) <0.8 ở nhiều nhóm, vd nam 0.787 so với nữ, <30 tuổi 0.532, Working 0.726; đây là chênh lệch kết quả, chưa kết luận phân biệt. Hiện trên trang Mô hình (ảnh `docs/img/about_fairness_390.png`). Test trong `tests/test_app.py`. Còn: RAM docker, deploy.
+- 2026-12-19 S0 docker: build image OK; sửa Dockerfile thiếu `reports/fairness_v2.json` (container chết lúc import). Chạy `--memory=512m`: không OOM, /healthz, /, /api/meta, /api/batch x8 đều 200; docker stats 36,5 MiB, memory.peak 43,6 MB. Còn: link demo + deploy (việc user).

@@ -13,5 +13,5 @@
 
 ## Nhật ký 19/12 (S0)
 - App dùng thử: `app/` (FastAPI) + `Dockerfile` + `requirements-app.txt`; chạy thử `uvicorn app.main:app`. Chi tiết `docs/PROGRESS.md`, việc còn lại trong `docs/TASKS.md` (S0).
-- Gotcha: Docker daemon không chạy trong phiên đêm nên chưa đo RAM 512 MB; chưa deploy.
-- 19/12: fairness đã đo (`reports/fairness_v2.json`); còn RAM docker + deploy.
+- Docker: đã build + đo RAM 512 MB (đỉnh 43,6 MB); chưa deploy. Dockerfile phải COPY mọi file `app/main.py` đọc lúc import (đã từng thiếu `fairness_v2.json`).
+- 19/12: fairness đã đo (`reports/fairness_v2.json`); còn deploy (user).

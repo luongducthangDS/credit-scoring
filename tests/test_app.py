@@ -87,3 +87,13 @@ def test_fairness_group_table_and_report():
     assert r["a"]["bad_rate_approved"] == round(1 / 3, 5)
     m = c.get("/api/meta").json()["model"]["fairness"]
     assert {"CODE_GENDER", "AGE_BAND"} <= set(m["groups"]) and all(x["n"] >= m["min_group_n"] for t in m["groups"].values() for x in t)
+
+
+def test_dockerfile_copies_every_file_app_reads():
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    src = (root / "app" / "main.py").read_text(encoding="utf-8")
+    docker = (root / "Dockerfile").read_text(encoding="utf-8")
+    for name in set(re.findall(r'"([\w.]+\.(?:json|csv))"', src)):
+        assert name in docker, f"Dockerfile thiếu {name}"

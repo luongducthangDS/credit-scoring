@@ -15,8 +15,7 @@ không cần khoá API, không lưu dữ liệu người dùng. Hồ sơ mẫu l
 |---|---|
 | ![](docs/img/one_390.png) | ![](docs/img/batch_390.png) |
 
-RAM: tiến trình uvicorn sau khi chấm thử có working set khoảng 82 MB trên Windows (chưa đo bằng `docker run --memory=512m` vì Docker daemon không chạy
-lúc làm; cần đo lại khi có Docker).
+RAM: đo 19/12 bằng `docker run --memory=512m --memory-swap=512m` (image `python:3.12-slim`, không OOM): sau khi gọi `/`, `/api/meta` và 8 lần `/api/batch` (30 hồ sơ mẫu), `docker stats` 36,5 MiB, đỉnh cgroup (`memory.peak`) 43,6 MB. Số đo tay, không có file report; đo lại nếu đổi app.
 
 ## Kiến trúc
 
