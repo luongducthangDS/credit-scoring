@@ -1,5 +1,6 @@
 """FastAPI: chấm điểm scorecard v2 từ bảng điểm đã commit. Không lưu dữ liệu người dùng, không cần khoá API."""
 import csv
+import json
 import io
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from .scoring import ROOT, decide, load_card, load_cutoffs, score_row
 app = FastAPI(title="Chấm điểm hồ sơ vay (demo)")
 CARD = load_card()
 CUTS, CUT_INFO = load_cutoffs()
+FAIR = json.loads((ROOT / "reports" / "fairness_v2.json").read_text(encoding="utf-8"))
 STATIC = Path(__file__).parent / "static"
 MAX_ROWS = 2000  # ponytail: giới hạn cứng cho RAM 512 MB; tăng nếu cần
 MAX_BYTES = 2_000_000
@@ -80,7 +82,7 @@ def meta():
     return {"features": feats, "cutoffs": CUTS, "default_approval": 0.7, "samples": PROFILES,
             "model": {"name": "Scorecard WoE + logistic regression (v2)", "pdo": 20, "base_score": 600, "base_odds": 50,
                       "n_features": len(CARD), "valid": CUT_INFO["table_vs_model"]["valid_from_table"], "approval_table": CUT_INFO["scorecard"],
-                      "bad_rate_valid": CUT_INFO["bad_rate"]},
+                      "bad_rate_valid": CUT_INFO["bad_rate"], "fairness": FAIR},
             "mode": "bảng điểm đã huấn luyện sẵn trên Home Credit (Kaggle 2018), không có khoá API nào được dùng"}
 
 

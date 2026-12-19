@@ -71,3 +71,19 @@ def test_every_card_feature_has_vietnamese_label():
     from app.main import LABELS
     missing = [f for f in load_card() if f not in LABELS]
     assert not missing, missing
+
+
+def test_fairness_group_table_and_report():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from fairness import group_table
+    g = ["a"] * 4 + ["b"] * 4 + ["c"]
+    s = [1, 1, 1, 0, 1, 0, 0, 0, 1]
+    r = {x["group"]: x for x in group_table(g, [0, 0, 1, 1, 0, 1, 1, 1, 0], s, 0.5, min_n=4)}
+    assert set(r) == {"a", "b"}  # c có n=1 < min_n
+    assert r["a"]["approval_rate"] == 0.75 and r["b"]["approval_rate"] == 0.25
+    assert r["a"]["adverse_impact_ratio"] == 1.0 and abs(r["b"]["adverse_impact_ratio"] - 1 / 3) < 1e-4
+    assert r["a"]["bad_rate_approved"] == round(1 / 3, 5)
+    m = c.get("/api/meta").json()["model"]["fairness"]
+    assert {"CODE_GENDER", "AGE_BAND"} <= set(m["groups"]) and all(x["n"] >= m["min_group_n"] for t in m["groups"].values() for x in t)

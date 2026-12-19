@@ -50,3 +50,5 @@
   (lệch nhẹ so với score() gốc: trung bình 0.1 điểm, tối đa 9.1 điểm, Gini valid từ bảng 0.51594 vs 0.51602; xem `reports/cutoff_v2.json`). `scripts/serve_data.py` sinh
   `reports/cutoff_v2.json` (trên valid) + `data/sample_applicants.csv` (tổng hợp). Test: `tests/test_app.py`. Ảnh `docs/img/`. Chưa đo RAM bằng docker, chưa deploy.
 - 2026-12-19 S0 nhãn: thêm nhãn tiếng Việt cho 22 biến còn lại trong `app/main.py:LABELS`; test mọi biến của bảng điểm đều có nhãn. Còn: RAM docker (daemon tắt), fairness, deploy.
+- 2026-12-19 S0 fairness: `scripts/fairness.py` đo trên valid (bảng điểm của app, ngưỡng 70% duyệt) theo giới tính, nhóm tuổi, học vấn, loại thu nhập → `reports/fairness_v2.json`.
+  Kết quả: AIR (tỷ lệ duyệt / nhóm cao nhất) <0.8 ở nhiều nhóm, vd nam 0.787 so với nữ, <30 tuổi 0.532, Working 0.726; đây là chênh lệch kết quả, chưa kết luận phân biệt. Hiện trên trang Mô hình (ảnh `docs/img/about_fairness_390.png`). Test trong `tests/test_app.py`. Còn: RAM docker, deploy.

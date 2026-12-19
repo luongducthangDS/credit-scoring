@@ -146,7 +146,9 @@ function about(){
   <li><b>Dữ liệu:</b> Home Credit Default Risk (Kaggle, 2018), không phải dữ liệu Việt Nam; dùng cho học tập, phi thương mại.</li>
   <li><b>Không có ngày nộp hồ sơ</b> nên chưa kiểm out-of-time; hiệu năng thực tế có thể thấp hơn.</li>
   <li><b>Không reject inference:</b> mô hình chỉ thấy khách đã được duyệt trước đây.</li>
-  <li><b>Công bằng (fairness):</b> mô hình có các biến nhạy cảm như giới tính, tuổi (<code>CODE_GENDER</code>, <code>DAYS_BIRTH</code>), học vấn, loại thu nhập. Chưa đo chênh lệch tỷ lệ duyệt giữa các nhóm. Cần rà soát pháp lý và loại/kiểm các biến này trước khi dùng thật.</li>
+  <li><b>Công bằng (fairness):</b> mô hình dùng biến nhạy cảm (giới tính, tuổi, học vấn, loại thu nhập). Đo trên tập valid tại ngưỡng ${Math.round(m.fairness.target_approval*100)}% duyệt: nhiều nhóm có tỷ lệ duyệt dưới 80% nhóm cao nhất (AIR &lt; 0,8, quy tắc 4/5). Đây là chênh lệch kết quả, chưa kết luận phân biệt đối xử; cần rà soát pháp lý và loại/kiểm các biến này trước khi dùng thật. Nguồn: <code>reports/fairness_v2.json</code>.
+  <div class="scroll"><table><tr><th>Nhóm</th><th>n</th><th>Duyệt</th><th>Bad rate</th><th>AIR</th></tr>
+  ${Object.entries(m.fairness.groups).map(([k,t])=>t.map(r=>`<tr${r.adverse_impact_ratio<0.8?' style="font-weight:600"':''}><td>${esc(k)}: ${esc(r.group)}</td><td>${r.n}</td><td>${(r.approval_rate*100).toFixed(1)}%</td><td>${(r.bad_rate*100).toFixed(2)}%</td><td>${r.adverse_impact_ratio.toFixed(2)}</td></tr>`).join("")).join("")}</table></div></li>
   <li><b>PD</b> suy từ thang điểm, chưa hiệu chỉnh trên dữ liệu khác nên chỉ mang tính tương đối.</li>
   <li>Chấm bằng bảng điểm làm tròn nên lệch nhẹ so với mô hình gốc (xem <code>table_vs_model</code> trong <code>reports/cutoff_v2.json</code>).</li>
   <li><b>Quyền riêng tư:</b> server không lưu dữ liệu bạn nhập. Đừng nhập thông tin cá nhân thật.</li></ul></div>`;

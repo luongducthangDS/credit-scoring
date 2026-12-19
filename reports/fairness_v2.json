@@ -1,0 +1,140 @@
+{
+  "set": "valid",
+  "model": "scorecard v2 (bảng điểm của app)",
+  "n": 61502,
+  "target_approval": 0.7,
+  "cutoff_score": 554.06298,
+  "min_group_n": 200,
+  "overall_approval_rate": 0.70029,
+  "groups": {
+    "CODE_GENDER": [
+      {
+        "group": "F",
+        "n": 40677,
+        "approval_rate": 0.75468,
+        "bad_rate": 0.07019,
+        "bad_rate_approved": 0.03792,
+        "adverse_impact_ratio": 1.0
+      },
+      {
+        "group": "M",
+        "n": 20823,
+        "approval_rate": 0.5941,
+        "bad_rate": 0.10133,
+        "bad_rate_approved": 0.04365,
+        "adverse_impact_ratio": 0.7872
+      }
+    ],
+    "AGE_BAND": [
+      {
+        "group": "30-39",
+        "n": 16447,
+        "approval_rate": 0.66134,
+        "bad_rate": 0.09625,
+        "bad_rate_approved": 0.04431,
+        "adverse_impact_ratio": 0.7639
+      },
+      {
+        "group": "40-49",
+        "n": 15346,
+        "approval_rate": 0.73074,
+        "bad_rate": 0.07377,
+        "bad_rate_approved": 0.03594,
+        "adverse_impact_ratio": 0.844
+      },
+      {
+        "group": "50-59",
+        "n": 13644,
+        "approval_rate": 0.78613,
+        "bad_rate": 0.06281,
+        "bad_rate_approved": 0.03664,
+        "adverse_impact_ratio": 0.908
+      },
+      {
+        "group": "60+",
+        "n": 7040,
+        "approval_rate": 0.86577,
+        "bad_rate": 0.05057,
+        "bad_rate_approved": 0.03905,
+        "adverse_impact_ratio": 1.0
+      },
+      {
+        "group": "<30",
+        "n": 9025,
+        "approval_rate": 0.46061,
+        "bad_rate": 0.1149,
+        "bad_rate_approved": 0.04522,
+        "adverse_impact_ratio": 0.532
+      }
+    ],
+    "NAME_EDUCATION_TYPE": [
+      {
+        "group": "Higher education",
+        "n": 14957,
+        "approval_rate": 0.83794,
+        "bad_rate": 0.05148,
+        "bad_rate_approved": 0.0316,
+        "adverse_impact_ratio": 1.0
+      },
+      {
+        "group": "Incomplete higher",
+        "n": 1957,
+        "approval_rate": 0.57179,
+        "bad_rate": 0.07716,
+        "bad_rate_approved": 0.03038,
+        "adverse_impact_ratio": 0.6824
+      },
+      {
+        "group": "Lower secondary",
+        "n": 745,
+        "approval_rate": 0.58389,
+        "bad_rate": 0.10872,
+        "bad_rate_approved": 0.04828,
+        "adverse_impact_ratio": 0.6968
+      },
+      {
+        "group": "Secondary / secondary special",
+        "n": 43798,
+        "approval_rate": 0.66074,
+        "bad_rate": 0.09044,
+        "bad_rate_approved": 0.04323,
+        "adverse_impact_ratio": 0.7885
+      }
+    ],
+    "NAME_INCOME_TYPE": [
+      {
+        "group": "Commercial associate",
+        "n": 14267,
+        "approval_rate": 0.70996,
+        "bad_rate": 0.07311,
+        "bad_rate_approved": 0.03761,
+        "adverse_impact_ratio": 0.8221
+      },
+      {
+        "group": "Pensioner",
+        "n": 11119,
+        "approval_rate": 0.86357,
+        "bad_rate": 0.05522,
+        "bad_rate_approved": 0.03999,
+        "adverse_impact_ratio": 1.0
+      },
+      {
+        "group": "State servant",
+        "n": 4199,
+        "approval_rate": 0.79638,
+        "bad_rate": 0.0593,
+        "bad_rate_approved": 0.032,
+        "adverse_impact_ratio": 0.9222
+      },
+      {
+        "group": "Working",
+        "n": 31907,
+        "approval_rate": 0.62648,
+        "bad_rate": 0.09578,
+        "bad_rate_approved": 0.04162,
+        "adverse_impact_ratio": 0.7255
+      }
+    ]
+  },
+  "note": "Chênh lệch kết quả theo nhóm, không phải bằng chứng phân biệt đối xử hay ngược lại; AIR<0.8 là dấu hiệu cần xem."
+}
