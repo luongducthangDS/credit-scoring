@@ -1,0 +1,54 @@
+{
+  "set": "valid",
+  "model": "scorecard v2",
+  "n": 61502,
+  "bad_rate": 0.08073,
+  "scorecard": [
+    {
+      "target_approval": 0.5,
+      "cutoff_score": 569.79129,
+      "approval_rate": 0.5,
+      "bad_rate_approved": 0.02852,
+      "bad_rate_rejected": 0.13294,
+      "bad_captured_in_reject": 0.82336,
+      "lift_vs_no_model": 2.831
+    },
+    {
+      "target_approval": 0.6,
+      "cutoff_score": 562.28055,
+      "approval_rate": 0.60001,
+      "bad_rate_approved": 0.03336,
+      "bad_rate_rejected": 0.15179,
+      "bad_captured_in_reject": 0.75206,
+      "lift_vs_no_model": 2.42
+    },
+    {
+      "target_approval": 0.7,
+      "cutoff_score": 554.06298,
+      "approval_rate": 0.70001,
+      "bad_rate_approved": 0.03956,
+      "bad_rate_rejected": 0.1768,
+      "bad_captured_in_reject": 0.657,
+      "lift_vs_no_model": 2.041
+    },
+    {
+      "target_approval": 0.8,
+      "cutoff_score": 544.24664,
+      "approval_rate": 0.80001,
+      "bad_rate_approved": 0.04825,
+      "bad_rate_rejected": 0.21065,
+      "bad_captured_in_reject": 0.52185,
+      "lift_vs_no_model": 1.673
+    }
+  ],
+  "table_vs_model": {
+    "max_abs_diff": 9.114,
+    "mean_abs_diff": 0.1065,
+    "valid_from_table": {
+      "auc": 0.75797,
+      "gini": 0.51594,
+      "ks": 0.39356
+    }
+  },
+  "note": "Chấm bằng bảng điểm làm tròn 4 chữ số ở biên bin và 2 chữ số điểm nên lệch nhẹ so với score() gốc."
+}

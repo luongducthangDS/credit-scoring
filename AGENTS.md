@@ -10,3 +10,7 @@
 - Không ghi số nào chưa tự chạy ra. Mọi số trong README phải trỏ tới file `reports/*.json` sinh ra nó.
 - Giữ đơn giản: script Python + SQL (DuckDB), không API, không Docker, không MLflow, không notebook bắt buộc.
 - Commit nhỏ, mỗi việc một commit, message tiếng Việt hoặc Anh đều được.
+
+## Nhật ký 19/12 (S0)
+- App dùng thử: `app/` (FastAPI) + `Dockerfile` + `requirements-app.txt`; chạy thử `uvicorn app.main:app`. Chi tiết `docs/PROGRESS.md`, việc còn lại trong `docs/TASKS.md` (S0).
+- Gotcha: Docker daemon không chạy trong phiên đêm nên chưa đo RAM 512 MB; chưa deploy.

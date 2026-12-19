@@ -46,3 +46,6 @@
 - 2026-12-17 C12 xong: `cs/run_all.py` (`python -m cs.run_all`): get_data → features v1+v2 → split (giữ id đã commit, chỉ chia nếu chưa có) → scorecard/lgbm v1 và v2 → cutoff (v1) → `v1_vs_v2_valid.json`; KHÔNG chạy final_test.
   Cho smoke test, `run_all(data, root)` gán lại `ROOT` của các script sang thư mục tạm. `get_data.data_dir()` ưu tiên `HC_DATA`, không có thì tìm lên thư mục cha (sửa gotcha `_night/_night`); AGENTS.md đã cập nhật.
   Test: `tests/test_run_all.py` (smoke trên fixture tự sinh, tái dùng split, data_dir, và README khớp reports/*.json). Chưa chạy `run_all` trên dữ liệu thật (mất vài phút + sẽ ghi đè reports/ bằng kết quả tái tạo). Hết việc trong TASKS.
+- 2026-12-19 S0 (một phần): `app/` (FastAPI, `/api/score`, `/api/batch`, `/api/meta`, `/healthz`, UI `app/static/index.html`), chấm bằng bảng điểm v2 đã commit
+  (lệch nhẹ so với score() gốc: trung bình 0.1 điểm, tối đa 9.1 điểm, Gini valid từ bảng 0.51594 vs 0.51602; xem `reports/cutoff_v2.json`). `scripts/serve_data.py` sinh
+  `reports/cutoff_v2.json` (trên valid) + `data/sample_applicants.csv` (tổng hợp). Test: `tests/test_app.py`. Ảnh `docs/img/`. Chưa đo RAM bằng docker, chưa deploy.

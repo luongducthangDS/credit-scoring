@@ -7,3 +7,6 @@ lightgbm
 shap
 matplotlib
 pytest
+fastapi
+uvicorn
+httpx

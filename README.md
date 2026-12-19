@@ -3,6 +3,21 @@
 Chấm điểm tín dụng tiêu dùng trên Home Credit Default Risk (Kaggle, ~307k hồ sơ, 7 bảng). Mục tiêu: SQL feature engineering,
 scorecard giải thích được, challenger LightGBM, đánh giá bằng Gini/KS/PSI và chọn ngưỡng theo tỷ lệ duyệt. Nguồn dữ liệu, license: `docs/DATA.md`.
 
+## Dùng thử
+
+Demo cloud: TODO: link (chưa deploy; deploy là việc của người dùng, xem `Dockerfile`, đọc `$PORT`, có `/healthz`).
+
+Công cụ chấm điểm hồ sơ vay bằng scorecard v2: nhập 1 hồ sơ (có 3 hồ sơ mẫu) hoặc tải CSV chấm hàng loạt, nhận điểm, PD, quyết định theo ngưỡng
+duyệt 50/60/70/80% và các lý do mất điểm chính. Chế độ demo: bảng điểm đã huấn luyện sẵn (`reports/scorecard_table_v2.csv`, ngưỡng `reports/cutoff_v2.json`),
+không cần khoá API, không lưu dữ liệu người dùng. Hồ sơ mẫu là dữ liệu tổng hợp (`data/sample_applicants.csv`, sinh bởi `scripts/serve_data.py`), không phải hồ sơ thật.
+
+| Một hồ sơ (390 px) | Hàng loạt (390 px) |
+|---|---|
+| ![](docs/img/one_390.png) | ![](docs/img/batch_390.png) |
+
+RAM: tiến trình uvicorn sau khi chấm thử có working set khoảng 82 MB trên Windows (chưa đo bằng `docker run --memory=512m` vì Docker daemon không chạy
+lúc làm; cần đo lại khi có Docker).
+
 ## Kiến trúc
 
 ```
