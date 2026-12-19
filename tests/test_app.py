@@ -65,3 +65,9 @@ def test_batch_errors():
 def test_pd_formula_anchor():
     assert abs(pd_from_score(600) - 1 / 51) < 1e-12  # odds 50:1 tại 600
     assert abs(pd_from_score(620) - 1 / 101) < 1e-12  # +20 điểm = odds gấp đôi
+
+
+def test_every_card_feature_has_vietnamese_label():
+    from app.main import LABELS
+    missing = [f for f in load_card() if f not in LABELS]
+    assert not missing, missing

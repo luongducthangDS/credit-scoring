@@ -49,3 +49,4 @@
 - 2026-12-19 S0 (một phần): `app/` (FastAPI, `/api/score`, `/api/batch`, `/api/meta`, `/healthz`, UI `app/static/index.html`), chấm bằng bảng điểm v2 đã commit
   (lệch nhẹ so với score() gốc: trung bình 0.1 điểm, tối đa 9.1 điểm, Gini valid từ bảng 0.51594 vs 0.51602; xem `reports/cutoff_v2.json`). `scripts/serve_data.py` sinh
   `reports/cutoff_v2.json` (trên valid) + `data/sample_applicants.csv` (tổng hợp). Test: `tests/test_app.py`. Ảnh `docs/img/`. Chưa đo RAM bằng docker, chưa deploy.
+- 2026-12-19 S0 nhãn: thêm nhãn tiếng Việt cho 22 biến còn lại trong `app/main.py:LABELS`; test mọi biến của bảng điểm đều có nhãn. Còn: RAM docker (daemon tắt), fairness, deploy.

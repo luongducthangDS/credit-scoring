@@ -24,6 +24,18 @@ LABELS = {  # nhãn tiếng Việt cho các biến hay gặp; biến còn lại 
     "bureau_open_loans": "Số khoản vay đang mở (bureau)", "inst_late_6m": "Số kỳ trả trễ 6 tháng gần nhất",
     "inst_underpaid_ratio": "Tỷ lệ trả thiếu (0-1)", "OWN_CAR_AGE": "Tuổi xe (năm)", "DAYS_LAST_PHONE_CHANGE": "Đổi số điện thoại gần nhất, ngày âm",
     "prev_refused_ratio": "Tỷ lệ hồ sơ trước bị từ chối (0-1)", "cc_util_last": "Mức dùng hạn mức thẻ gần nhất (0-1)",
+    "DAYS_ID_PUBLISH": "Ngày cấp giấy tờ tuỳ thân gần nhất, ngày âm", "DAYS_REGISTRATION": "Ngày đăng ký cư trú gần nhất, ngày âm",
+    "ENTRANCES_AVG": "Số lối vào toà nhà (trung bình, chuẩn hoá)", "FLOORSMAX_MEDI": "Số tầng tối đa của toà nhà (chuẩn hoá)",
+    "REGION_POPULATION_RELATIVE": "Mật độ dân số nơi ở (chuẩn hoá)", "REGION_RATING_CLIENT_W_CITY": "Xếp hạng khu vực (1-3, tính cả thành phố)",
+    "REG_CITY_NOT_LIVE_CITY": "Địa chỉ đăng ký khác thành phố đang ở (0/1)", "REG_CITY_NOT_WORK_CITY": "Địa chỉ đăng ký khác thành phố làm việc (0/1)",
+    "bur_debt_ratio": "Dư nợ / tổng vay ở tổ chức khác (bureau)", "bur_debt_sum": "Tổng dư nợ ở tổ chức khác (bureau)",
+    "bur_gap_mean": "Số ngày trung bình giữa hai khoản vay liên tiếp", "bur_gap_min": "Số ngày ngắn nhất giữa hai khoản vay liên tiếp",
+    "cc_util_max": "Mức dùng hạn mức thẻ cao nhất (0-1)", "cc_util_mean": "Mức dùng hạn mức thẻ trung bình (0-1)",
+    "cc_util_trend": "Xu hướng dùng hạn mức thẻ (3 tháng gần nhất trừ trung bình)",
+    "inst2_late_last5": "Số kỳ trả trễ trong 5 kỳ gần nhất", "inst2_late_rate_12m": "Tỷ lệ kỳ trả trễ 12 tháng gần nhất (0-1)",
+    "inst2_late_rate_3m": "Tỷ lệ kỳ trả trễ 3 tháng gần nhất (0-1)", "inst2_max_days_late": "Số ngày trễ tối đa của một kỳ",
+    "prev_amt_gap_mean": "Chênh lệch trung bình số tiền đề nghị và được duyệt", "prev_credit_ratio_mean": "Tỷ lệ được duyệt / đề nghị trung bình",
+    "prev_last_refused": "Hồ sơ gần nhất trước đó bị từ chối (0/1)",
 }
 CORE = ["EXT_SOURCE_1", "EXT_SOURCE_2", "EXT_SOURCE_3", "DAYS_BIRTH", "DAYS_EMPLOYED", "AMT_CREDIT", "AMT_ANNUITY", "AMT_GOODS_PRICE",
         "CODE_GENDER", "NAME_EDUCATION_TYPE", "NAME_INCOME_TYPE", "inst_late_6m"]
