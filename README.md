@@ -5,7 +5,7 @@ scorecard giải thích được, challenger LightGBM, đánh giá bằng Gini/K
 
 ## Dùng thử
 
-Demo cloud: TODO: link (chưa deploy; deploy là việc của người dùng, xem `Dockerfile`, đọc `$PORT`, có `/healthz`).
+Demo cloud: https://credit-scoring-demo.onrender.com (Render free, ngủ sau 15 phút không dùng; lần mở đầu chờ khoảng 1 phút).
 
 Công cụ chấm điểm hồ sơ vay bằng scorecard v2: nhập 1 hồ sơ (có 3 hồ sơ mẫu) hoặc tải CSV chấm hàng loạt, nhận điểm, PD, quyết định theo ngưỡng
 duyệt 50/60/70/80% và các lý do mất điểm chính. Chế độ demo: bảng điểm đã huấn luyện sẵn (`reports/scorecard_table_v2.csv`, ngưỡng `reports/cutoff_v2.json`),
